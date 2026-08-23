@@ -697,6 +697,17 @@
         }
         .admin-server-group.is-split .admin-server-name {
             font-size: 1.25rem;
+            line-height: 1.35;
+        }
+
+        /* 标题区一行：编号徽章 + 服务器名 */
+        .admin-server-line {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+        .admin-server-line .admin-server-name {
+            white-space: nowrap;
         }
 
         /* 紧凑卡片行：等宽三列，一行排列 */
@@ -706,6 +717,11 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             justify-content: stretch;
             gap: 1rem;
+        }
+
+        /* 单卡分区：卡片占满所在列 */
+        .admin-server-grid.is-inline.cols-1 {
+            grid-template-columns: minmax(0, 1fr);
         }
 
         /* 紧凑卡片：整体缩小 */
@@ -752,11 +768,23 @@
                 flex-direction: row;
                 align-items: center;
                 justify-content: center;
+                flex-wrap: wrap;
                 gap: 0.875rem;
+            }
+            .admin-server-line {
+                justify-content: center;
+            }
+            .admin-server-group.is-split .admin-server-sub {
+                flex-basis: 100%;
+                text-align: center;
+                margin-top: 0;
             }
             .admin-server-grid.is-inline {
                 grid-template-columns: repeat(auto-fit, minmax(0, 260px));
                 justify-content: center;
+            }
+            .admin-server-grid.is-inline.cols-2 {
+                grid-template-columns: repeat(auto-fit, minmax(0, 260px));
             }
         }
 
@@ -1058,16 +1086,16 @@
                     </div>
                 </div>
 
-                <!-- ============ 起床战争服 ============ -->
+                <!-- ============ 起床战争服 + 模组生存服 ============ -->
                 <div class="admin-server-group is-split">
                     <div class="admin-server-head">
-                        <span class="admin-server-num">2</span>
-                        <div>
+                        <div class="admin-server-line">
+                            <span class="admin-server-num">2</span>
                             <div class="admin-server-name">起床战争服</div>
-                            <div class="admin-server-sub">服主</div>
                         </div>
+                        <div class="admin-server-sub">服主</div>
                     </div>
-                    <div class="admin-server-grid is-inline">
+                    <div class="admin-server-grid is-inline cols-1">
                         <!-- 服主 爱学习MC的人（渐变首字头像） -->
                         <div class="org-card org-card-owner owner-card is-compact">
                             <div class="org-avatar" style="--g: linear-gradient(135deg, #f97316 0%, #ef4444 100%);">爱</div>
@@ -1081,18 +1109,14 @@
                             </button>
                         </div>
                     </div>
-                </div>
-
-                <!-- ============ 模组生存服 ============ -->
-                <div class="admin-server-group is-split">
                     <div class="admin-server-head">
-                        <span class="admin-server-num">3</span>
-                        <div>
+                        <div class="admin-server-line">
+                            <span class="admin-server-num">3</span>
                             <div class="admin-server-name">模组生存服</div>
-                            <div class="admin-server-sub">服主</div>
                         </div>
+                        <div class="admin-server-sub">服主</div>
                     </div>
-                    <div class="admin-server-grid is-inline">
+                    <div class="admin-server-grid is-inline cols-1">
                         <!-- 服主 Meteor Sky（头像设计与"爱学习MC的人"一致：渐变首字） -->
                         <div class="org-card org-card-owner owner-card is-compact">
                             <div class="org-avatar" style="--g: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">M</div>
