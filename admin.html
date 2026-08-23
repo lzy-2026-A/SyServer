@@ -680,6 +680,86 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
+        /* ===== 左右分栏：标题在左，成员卡片一行排在右 ===== */
+        .admin-server-group.is-split {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .admin-server-group.is-split .admin-server-head {
+            flex-shrink: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0;
+            width: 150px;
+        }
+        .admin-server-group.is-split .admin-server-name {
+            font-size: 1.25rem;
+        }
+
+        /* 紧凑卡片行：等宽三列，一行排列 */
+        .admin-server-grid.is-inline {
+            flex: 1;
+            min-width: 0;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            justify-content: stretch;
+            gap: 1rem;
+        }
+
+        /* 紧凑卡片：整体缩小 */
+        .org-card.is-compact {
+            gap: 0.6rem;
+            padding: 1.5rem 1rem 1.25rem;
+            border-radius: 18px;
+        }
+        .org-card.is-compact .org-avatar,
+        .org-card-owner.is-compact .org-avatar {
+            width: 68px;
+            height: 68px;
+            font-size: 1.6rem;
+        }
+        .org-card.is-compact .org-name {
+            font-size: 1rem;
+        }
+        .org-card.is-compact .org-role {
+            font-size: 0.6875rem;
+            padding: 0.2rem 0.65rem;
+        }
+        .org-card.is-compact .org-desc {
+            margin-top: 0.25rem;
+        }
+        .org-card.is-compact .org-desc li {
+            font-size: 0.8125rem;
+            line-height: 1.5;
+        }
+        .org-card.is-compact .org-like {
+            margin-top: 0.4rem;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8125rem;
+        }
+
+        /* 窄屏：分栏改为上下堆叠，卡片竖排 */
+        @media (max-width: 900px) {
+            .admin-server-group.is-split {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5rem;
+            }
+            .admin-server-group.is-split .admin-server-head {
+                width: auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 0.875rem;
+            }
+            .admin-server-grid.is-inline {
+                grid-template-columns: repeat(auto-fit, minmax(0, 260px));
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 768px) {
             .admin-server-group {
                 padding: 1.5rem 1.25rem 1.75rem;
@@ -850,6 +930,44 @@
                 0 0 0 1px rgba(255, 255, 255, 0.12),
                 inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
+
+        /* ===== 三个服务器分区合并为一整块大卡片 ===== */
+        .org-chart {
+            padding: 0.5rem 1.5rem;
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            background: rgba(38, 38, 44, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 28px;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* 内部分区：去掉独立卡片外观，改用分隔线 */
+        .org-chart .admin-server-group.is-split {
+            margin-bottom: 0;
+            padding: 1.75rem 0;
+            background: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .org-chart .admin-server-group.is-split + .admin-server-group.is-split {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .org-chart {
+                padding: 0.25rem 1.25rem;
+                border-radius: 22px;
+            }
+            .org-chart .admin-server-group.is-split {
+                padding: 1.5rem 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -886,7 +1004,7 @@
 
             <div class="org-chart">
                 <!-- ============ 生存服 ============ -->
-                <div class="admin-server-group">
+                <div class="admin-server-group is-split">
                     <div class="admin-server-head">
                         <span class="admin-server-num">1</span>
                         <div>
@@ -894,9 +1012,9 @@
                             <div class="admin-server-sub">服主 · 管理员</div>
                         </div>
                     </div>
-                    <div class="admin-server-grid">
+                    <div class="admin-server-grid is-inline">
                         <!-- 服主 Shiyuan -->
-                        <div class="org-card org-card-owner owner-card">
+                        <div class="org-card org-card-owner owner-card is-compact">
                             <div class="org-avatar">
                                 <img src="Shiyuan.jpg" alt="Shiyuan" loading="lazy">
                             </div>
@@ -910,7 +1028,7 @@
                             </button>
                         </div>
                         <!-- 管理员 Sat.（头像为 Sat.jpg） -->
-                        <div class="org-card clickable" data-member="sat">
+                        <div class="org-card clickable is-compact" data-member="sat">
                             <div class="org-avatar">
                                 <img src="Sat.jpg" alt="Sat." loading="lazy">
                             </div>
@@ -924,7 +1042,7 @@
                             </button>
                         </div>
                         <!-- 管理员 StarSky_Furina（头像为 Ziye.jpg） -->
-                        <div class="org-card">
+                        <div class="org-card is-compact">
                             <div class="org-avatar">
                                 <img src="Ziye.jpg" alt="StarSky_Furina" loading="lazy">
                             </div>
@@ -941,7 +1059,7 @@
                 </div>
 
                 <!-- ============ 起床战争服 ============ -->
-                <div class="admin-server-group">
+                <div class="admin-server-group is-split">
                     <div class="admin-server-head">
                         <span class="admin-server-num">2</span>
                         <div>
@@ -949,9 +1067,9 @@
                             <div class="admin-server-sub">服主</div>
                         </div>
                     </div>
-                    <div class="admin-server-grid">
+                    <div class="admin-server-grid is-inline">
                         <!-- 服主 爱学习MC的人（渐变首字头像） -->
-                        <div class="org-card org-card-owner owner-card">
+                        <div class="org-card org-card-owner owner-card is-compact">
                             <div class="org-avatar" style="--g: linear-gradient(135deg, #f97316 0%, #ef4444 100%);">爱</div>
                             <div class="org-name">爱学习MC的人</div>
                             <span class="org-role org-role-owner">服主</span>
@@ -966,7 +1084,7 @@
                 </div>
 
                 <!-- ============ 模组生存服 ============ -->
-                <div class="admin-server-group">
+                <div class="admin-server-group is-split">
                     <div class="admin-server-head">
                         <span class="admin-server-num">3</span>
                         <div>
@@ -974,9 +1092,9 @@
                             <div class="admin-server-sub">服主</div>
                         </div>
                     </div>
-                    <div class="admin-server-grid">
+                    <div class="admin-server-grid is-inline">
                         <!-- 服主 Meteor Sky（头像设计与"爱学习MC的人"一致：渐变首字） -->
-                        <div class="org-card org-card-owner owner-card">
+                        <div class="org-card org-card-owner owner-card is-compact">
                             <div class="org-avatar" style="--g: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">M</div>
                             <div class="org-name">Meteor Sky</div>
                             <span class="org-role org-role-owner">服主</span>
